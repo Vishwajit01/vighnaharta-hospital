@@ -1,0 +1,315 @@
+:root {
+  --primary: #0E6B5F;
+  --accent:  #2DAF8E;
+  --mint:    #E9F6F2;
+  --card:    #F6F4EE;
+  --text:    #123A36;
+  --radius: 12px;
+  --ff: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --maxw: 1100px;
+}
+
+body {
+  font-family: var(--ff);
+  margin: 0;
+  background: var(--mint);
+  color: var(--text);
+}
+
+/* Header & Navbar */
+header {
+  background: #1e604f; /* A darker shade for better contrast with links */
+  color: white;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; /* Use a specific value or a CSS variable */
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Logo and hospital name side by side */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-container img {
+  height: 50px;
+  border-radius: 8px;
+}
+
+.hospital-name {
+  font-size: 1.5rem;
+  color: white;
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Navigation links styling */
+#nav-links {
+  display: flex;
+  gap: 25px; /* Increase spacing between links for better readability */
+}
+
+#nav-links a {
+  color: white; /* Make the links white to be visible against the dark background */
+  font-weight: bold;
+  text-decoration: none; /* Remove underline */
+  transition: color 0.3s ease; /* Add a smooth transition for the hover effect */
+}
+
+#nav-links a:hover {
+  color: #a4e402; /* Use a distinct, light color for the hover effect */
+  text-decoration: underline; /* Add underline on hover */
+}
+
+/* Hamburger menu styling */
+#hamburger {
+  display: none;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* --- Responsive for mobile/tablet --- */
+@media (max-width: 768px) {
+  #hamburger {
+    display: block;
+  }
+
+  #nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    background: #1e604f; /* Match background color */
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 8px; /* Use a specific value or a CSS variable */
+  }
+
+  #nav-links a {
+    color: white; /* Make links white on mobile */
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  #nav-links a:hover {
+    color: #a4e402; /* Same hover color */
+  }
+
+  #nav-links.nav-active {
+    display: flex;
+  }
+}
+
+
+
+/* Layout */
+.container { max-width: var(--maxw); margin: auto; padding: 40px 20px; }
+section { margin: 40px 0; }
+h2 { margin-bottom: 20px; color: var(--primary); }
+
+/* Hero */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 100px 20px;
+  border-radius: var(--radius);
+  margin: 20px 0;
+  color: white;
+  background: url("images/15.jpg") center/cover no-repeat;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); 
+  border-radius: var(--radius);
+}
+
+.hero h1, .hero p, .hero .btn { position: relative; z-index: 1; }
+.hero h1 { font-size: 2.5rem; margin-bottom: 15px; }
+.hero p { margin-bottom: 25px; font-size: 1.1rem; color: #f0f0f0; }
+.btn { background: var(--primary); color: white; padding: 12px 24px; border-radius: var(--radius); text-decoration: none; font-weight: bold; display: inline-block; z-index: 1; }
+.btn:hover { background: var(--accent); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { background: var(--card); padding: 20px; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+
+.card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+.card h3 { font-size: 1.2rem; margin: 10px 0; color: var(--text); }
+.card p { font-size: 0.95rem; color: rgba(18,58,54,0.85); }
+
+/* Doctors */
+#doctors .card img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; margin-bottom: 15px; border: 4px solid var(--mint); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+/* Reviews */
+.review { background: white; padding: 20px; border-radius: var(--radius); box-shadow: 0 4px 10px rgba(0,0,0,0.08); font-style: italic; }
+.review strong { display: block; margin-top: 10px; font-style: normal; }
+
+/* Gallery Section */
+#gallery {
+  margin: 40px 0;
+}
+
+#gallery h2 {
+  margin-bottom: 20px;
+  color: var(--primary);
+  text-align: center;
+}
+
+.gallery-cards {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop and tablet */
+}
+
+.gallery-card {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* square shape */
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.1); /* hover zoom effect */
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+/* Mobile view (2 columns) */
+@media (max-width: 768px) {
+  .gallery-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Forms */
+form { display: grid; gap: 10px; margin-top: 20px; }
+input, textarea, select { padding: 12px; border: 1px solid #ccc; border-radius: var(--radius); }
+button { background: var(--primary); color: white; padding: 12px; border: none; border-radius: var(--radius); font-weight: bold; }
+button:hover { background: var(--accent); }
+
+/* Map */
+.map iframe {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* Floating Appointment + Social */
+.floating-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  z-index: 300;
+}
+
+.floating-btn {
+  background: var(--primary);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.floating-btn:hover { background: var(--accent); transform: translateY(-3px); }
+
+.social-floating { display: flex; flex-direction: column; gap: 15px; }
+.social-floating a {
+  background: var(--primary); color: white; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center;
+  border-radius: 50%; font-size: 1.3rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: background 0.3s, transform 0.3s;
+}
+.social-floating a:hover { background: var(--accent); transform: translateY(-3px); }
+
+/* Popup Form */
+.popup-form {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+
+/* Footer */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.social-icons {
+  margin: 10px 0;
+}
+
+.social-icons a {
+  color: white;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: var(--accent);
+}
